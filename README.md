@@ -1,48 +1,102 @@
 # Undangan Oif & Mira
 
-Tulis ulang (mobile-only) undangan pernikahan digital "The Wedding Of Oif & Mira"
-dari https://indoinvite.com/s/1639971/undangan/ — sebagai situs statis tanpa backend.
+Undangan pernikahan digital Oif & Mira — tulis ulang dari
+halaman undangan aslinya (tema "customs-anime"), mobile-only.
 
-Repo ini **publik** — undangan ini memang dibagikan lewat tautan. (Sebelumnya private sesaat karena memuat data sensitif: alamat lengkap kedua keluarga dan nomor rekening. Jangan sebar tautan repo ke sembarang orang bila data itu tidak boleh tersebar.)
-
-## Cara membuka
-
-Buka `index.html` di browser HP, atau sajikan folder ini dengan server statis apa pun
-(mis. `python3 -m http.server`). Tidak butuh build step.
+> Repo ini **publik** — undangan ini memang dibagikan lewat tautan. (Sebelumnya
+> private sesaat karena memuat data sensitif: alamat lengkap kedua keluarga dan
+> nomor rekening. Jangan sebar tautan repo ke sembarang orang bila data itu tidak
+> boleh tersebar.)
 
 ## Struktur
 
 ```
-index.html          — seluruh halaman + CSS + JS (satu file)
+index.html                  Satu file: struktur + CSS + JS (membaca config.js)
+config.js                   SATU objek INVITATION — semua data yang bisa diganti
 assets/
-  galery_*.jpg      — 5 foto galeri (dari halaman IndoInvite asli)
-  galery_*.webp     — 2 foto galeri (dari halaman IndoInvite asli)
-  music.mp3         — musik latar (lihat atribusi di bawah)
+  photos/                   cover.webp, hero.webp, groom.webp, bride.webp,
+                            gallery-01.webp, gallery-02.webp, gallery-03.webp
+  music/                    music.mp3
+  ornaments/                ornament-arch.svg, ornament-twig.svg,
+                            ornament-grass.svg, ornament-palace.svg
 ```
 
-## Isi halaman
+Semua foto dan musik dimuat dari `assets/` di repo ini — tidak ada URL platform aslinya di kode mana pun.
 
-Cover ("Buka Undangan") → hero + hitung mundur ke Akad 13 Des 2026 08:00 WIB →
-salam + QS Ar-Rum ayat 21 → mempelai (Oif/Tanto Hermawan & Mira/Mira Tamara) →
-Save The Date (Akad 13 Des 2026 + Tasyakuran 11 Des 2026, lengkap dengan tautan Maps)
-→ galeri 7 foto + lightbox → kado (BRI a.n. Weni Warlina, tombol salin nomor) →
-RSVP/kehadiran + ucapan → penutup. Navigasi bawah sticky + tombol musik mengambang.
+## Cara kustom
 
-## Catatan teknis
+### Ganti foto
 
-- **Mobile-only:** layout kolom tunggal maks. 430 px, sesuai keputusan pemilik repo.
-- **RSVP tanpa server:** konfirmasi kehadiran dan ucapan tersimpan di `localStorage`
-  browser masing-masing tamu (bukan database bersama). Cocok untuk dibagikan sebagai
-  halaman statis; bila butuh RSVP terpusat, sambungkan form ke backend/formspree.
-- **Save To Calendar:** tombol mengunduh file `.ics` untuk Akad (13 Des 2026,
-  08:00–13:00 WIB).
-- **Bug asli yang tidak ditiru:** pop-up konfirmasi kehadiran di situs asli tidak bisa
-  ditutup; di sini bottom-sheet bisa ditutup (tombol X / klik latar / Escape).
+Letakkan file baru di `assets/photos/` (webp, lebar maks 1080px), lalu ubah
+daftarnya di `config.js` → `photos`:
 
-## Atribusi
+- `photos.cover` — foto sampul (bingkai arch di cover)
+- `photos.hero` — foto hero (bingkai arch setelah cover dibuka)
+- `photos.groom` / `photos.bride` — foto mempelai (blok Oif / Mira)
+- `photos.gallery` — daftar foto galeri, urut tampil (2 pertama lebar penuh,
+  sisanya grid 2 kolom)
 
-- Foto galeri: foto pribadi pasangan, diambil dari halaman undangan IndoInvite asli.
-- Musik latar: "Johann Pachelbel Canon P 37 1694.mp3" dari Wikimedia Commons,
-  lisensi **CC BY 4.0** (komposisi Pachelbel, domain publik). Ganti dengan file
-  `assets/music.mp3` lain bila ingin lagu berbeda.
-- Font: Great Vibes, Cormorant Garamond, Jost (Google Fonts).
+Foto yang tidak ada (file dihapus / nama salah) tidak merusak tata letak —
+elemennya disembunyikan otomatis.
+
+### Ganti musik
+
+Ganti file `assets/music/music.mp3` (atau ubah `music.file` di `config.js`),
+lalu atur `music.volume` (0–1, awal 0.5). Musik mulai saat tamu menekan
+"Buka Undangan"; tombol musik ada di nav bawah (ikon ke-5). Bila file musik
+tidak ada, tombol musik disembunyikan tanpa error.
+
+Musik bawaan: Johann Pachelbel — Canon in D (P 37, 1694), lisensi
+CC BY 4.0. Kredit tercantum di kaki halaman.
+
+### Ubah data lewat config.js
+
+Semua yang bisa diganti ada di satu objek `INVITATION` di `config.js` — tanpa
+menyentuh `index.html`:
+
+- Nama dan panggilan mempelai, data orang tua dan alamat (`couple`)
+- Acara: tanggal, jam, lokasi, tautan Maps (`events`) — hitung mundur mengikuti
+  `events.countdownTarget`
+- Rekening (`gift`), nomor WhatsApp mempelai (`wa.mempelai` — placeholder kosong;
+  isi nomor format `628xxx` tanpa `+` supaya tombol konfirmasi WA jalan)
+- Teks salam dan ayat (`texts`), daftar foto (`photos`), file musik dan volume
+  (`music`)
+
+Nama tamu diambil dari parameter URL `?to=` (contoh:
+`.../undangan-oif-mira/?to=Budi`), ditampilkan dengan `textContent`
+(aman dari injeksi HTML).
+
+### Pasang di GitHub Pages
+
+1. Buka **Settings → Pages** di repo ini.
+2. **Build and deployment → Source**: pilih **Deploy from a branch**.
+3. **Branch**: pilih `main`, folder `/ (root)`, lalu **Save**.
+4. Undangan bisa dibuka di `https://primit1v0.github.io/undangan-oif-mira/`
+   (dan dibagikan dengan `?to=Nama Tamu` di ujung URL).
+
+## Perilaku
+
+- Pop-up "Tips Tampilan Terbaik" (teks berotasi) + animasi loading saat muat awal.
+- Cover: "Oif & Mira", "Kepada <nama tamu>", tombol "Buka Undangan" — setelah
+  dibuka, musik putar otomatis dan halaman menggulir ke hero.
+- Hitung mundur ke awal Akad (Minggu, 13 Des 2026 08:00 WIB) + tombol
+  "Save To Calendar" (unduh file .ics).
+- RSVP ("Kehadiran") tersimpan di `localStorage` peramban tamu (tanpa server):
+  nama, ucapan, kehadiran; penghitung ucapan dan daftar ucapan ikut terhitung.
+- "Konfirmasi Kehadiran Ke Mempelai" di penutup membuka WhatsApp ke nomor di
+  `wa.mempelai` (placeholder — nomor akan diberikan pemilik).
+- "Pilih Kado Fisik" membuka modal info saja (tanpa pembayaran, tanpa Jastio).
+- Lightbox galeri: tombol ×, panah ◀ ▶, tombol Download, dan geser ke atas
+  untuk menutup.
+- Menghormati `prefers-reduced-motion` (animasi dimatikan bila sistem tamu
+  memintanya).
+
+## Catatan
+
+- Tulis ulang ini dibuat di branch `samakan-indoinvite` (PR ke `main`) dengan
+  patokan teardown visual halaman asli — lihat
+  `~/workspace/research/undangan-samakan-indoinvite-teardown-visual-2026-12-05.md`
+  (bukan bagian repo). Daftar selisih yang tersisa ada di badan PR.
+- Foto-foto adalah foto asli pasangan (ada watermark fotografer "seero.").
+- Ucapan seed dari platform aslinya dan semua branding platform (footer,
+  tautan media, Jastio, stiker) sudah dihapus.

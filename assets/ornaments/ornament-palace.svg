@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none" aria-hidden="true">
+  <!-- CA-Back: line-art bangunan megah berkubah dengan balkon dan awan, abu-abu
+       sangat pudar, sebagai latar belakang halaman. Digambar ulang (bukan unduhan).
+       Opacity rendah — hanya bayangan garis tipis. -->
+  <g stroke="#8a8a8a" stroke-width="1.4" opacity="0.16" stroke-linecap="round" stroke-linejoin="round">
+    <!-- kubah utama -->
+    <path d="M200 40 C 168 40, 152 66, 152 92 L 152 108 L 248 108 L 248 92 C 248 66, 232 40, 200 40 Z"/>
+    <path d="M200 28 L 200 40"/>
+    <circle cx="200" cy="24" r="4"/>
+    <!-- jendela lengkung -->
+    <path d="M188 108 L 188 82 C 188 74, 194 70, 200 70 C 206 70, 212 74, 212 82 L 212 108"/>
+    <path d="M164 108 L 164 88 C 164 82, 170 78, 176 78 C 182 78, 186 82, 186 88 L 186 108"/>
+    <path d="M214 108 L 214 88 C 214 82, 220 78, 226 78 C 232 78, 236 82, 236 88 L 236 108"/>
+    <!-- menara kiri-kanan -->
+    <path d="M132 108 L 132 58 L 142 58 L 142 108"/>
+    <path d="M127 58 L 147 58 L 137 44 Z"/>
+    <path d="M258 108 L 258 58 L 268 58 L 268 108"/>
+    <path d="M253 58 L 273 58 L 263 44 Z"/>
+    <!-- balkon / dasar -->
+    <path d="M120 108 L 280 108"/>
+    <path d="M108 124 L 292 124"/>
+    <path d="M96 140 L 304 140"/>
+    <!-- awan -->
+    <path d="M56 60 C 56 50, 68 44, 78 48 C 82 38, 98 36, 104 44 C 114 40, 124 48, 120 58 L 56 58 Z"/>
+    <path d="M284 52 C 284 44, 294 40, 302 43 C 306 35, 318 34, 323 40 C 331 37, 339 43, 336 51 L 284 51 Z"/>
+    <!-- burung -->
+    <path d="M88 30 Q 94 24, 100 30 Q 106 24, 112 30"/>
+    <path d="M300 26 Q 306 20, 312 26 Q 318 20, 324 26"/>
+  </g>
+</svg>

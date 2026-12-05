@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="none" aria-hidden="true">
+  <!-- CA-Ranting: ranting hitam tipis menjuntai dengan daun kecil.
+       Dipakai di sudut atas cover dan di seksi Save The Date / penutup. -->
+  <g stroke="#2b2622" stroke-linecap="round">
+    <path d="M10 6 C 60 18, 110 22, 150 14 C 168 10, 184 6, 196 4" stroke-width="2.5"/>
+    <path d="M60 14 C 66 30, 64 44, 56 58" stroke-width="2"/>
+    <path d="M110 18 C 116 32, 116 46, 108 60" stroke-width="2"/>
+    <path d="M150 14 C 154 26, 154 38, 148 50" stroke-width="2"/>
+  </g>
+  <g fill="#3a342e">
+    <ellipse cx="58" cy="34" rx="7" ry="3.5" transform="rotate(-38 58 34)"/>
+    <ellipse cx="66" cy="48" rx="6" ry="3" transform="rotate(-18 66 48)"/>
+    <ellipse cx="112" cy="36" rx="7" ry="3.5" transform="rotate(28 112 36)"/>
+    <ellipse cx="118" cy="50" rx="6" ry="3" transform="rotate(48 118 50)"/>
+    <ellipse cx="150" cy="30" rx="6" ry="3" transform="rotate(12 150 30)"/>
+    <ellipse cx="154" cy="44" rx="5.5" ry="2.8" transform="rotate(38 154 44)"/>
+  </g>
+</svg>
