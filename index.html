@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Undangan Acara The Wedding Of Oif &amp; Mira</title>
 <meta name="description" content="Undangan pernikahan Oif & Mira — Akad Minggu, 13 Desember 2026.">
+<meta property="og:title" content="Undangan Acara The Wedding Of Oif &amp; Mira">
+<meta property="og:description" content="Akad Nikah Minggu, 13 Desember 2026 — Kediaman Mempelai Wanita, Indihiang, Kota Tasikmalaya.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/galery_16399716b137dcd0152b.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/galery_16399716b137dcd0152b.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -415,7 +421,7 @@ p.body{font-weight:300;font-size:15px;line-height:1.75;color:#5B4C3E}
 
 <!-- TOMBOL MUSIK -->
 <button class="musicbtn" id="musicBtn" type="button" aria-label="Musik latar">&#9834;</button>
-<audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Foto galeri">
@@ -480,6 +486,7 @@ p.body{font-weight:300;font-size:15px;line-height:1.75;color:#5B4C3E}
 
   /* ---------- Musik latar ---------- */
   var audio = $("bgm"), musicBtn = $("musicBtn"), musicOn = false, musicFailed = false;
+  audio.volume = 0.5;
   function tryPlayMusic(){
     if (musicFailed) return;
     audio.play().then(function(){
