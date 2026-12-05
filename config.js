@@ -11,7 +11,7 @@
 //   dicek 5 Des 2026 13:42 WIB) — diganti URL pencarian Google Maps untuk
 //   alamat Tasyakuran. Bila pemilik punya tautan yang benar, ganti di sini.
 
-const INVITATION = {
+window.INVITATION = {
   couple: {
     groom: {
       nickname: "Oif",

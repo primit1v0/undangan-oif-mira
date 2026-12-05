@@ -493,6 +493,22 @@
 
   /* ---------- isi dari config.js (textContent — aman dari injeksi) ---------- */
   function setText(id, value){ var el = $(id); if (el && value != null) el.textContent = value; }
+
+  /* ---------- loading -> tips -> cover (di awal: jangan pernah kunci halaman) ---------- */
+  var loader = $("loader"), tips = $("tips");
+  function showTips(){
+    loader.classList.add("hidden");
+    var list = (C && C.texts && C.texts.tips) || [];
+    $("tipsText").textContent = list[Math.floor(Math.random() * list.length)] || "";
+    tips.classList.remove("hidden");
+  }
+  var loaded = false;
+  function onLoaded(){ if (loaded) return; loaded = true; setTimeout(showTips, 400); }
+  window.addEventListener("load", onLoaded);
+  setTimeout(onLoaded, 2500); /* pengaman bila event load tertunda */
+  $("tipsOk").addEventListener("click", function(){ tips.classList.add("hidden"); });
+
+  if (!C) { return; } /* data gagal dimuat: halaman tetap tampil apa adanya */
   setText("greetingArabic", C.texts.greetingArabic);
   setText("greetingText", C.texts.greeting);
   setText("verseArabic", C.texts.verseArabic);
@@ -630,20 +646,6 @@
     if (musicFailed) return;
     if (audio.paused) { tryPlayMusic(); } else { audio.pause(); }
   });
-
-  /* ---------- loading -> tips -> cover ---------- */
-  var loader = $("loader"), tips = $("tips");
-  function showTips(){
-    loader.classList.add("hidden");
-    var list = C.texts.tips || [];
-    $("tipsText").textContent = list[Math.floor(Math.random() * list.length)] || "";
-    tips.classList.remove("hidden");
-  }
-  var loaded = false;
-  function onLoaded(){ if (loaded) return; loaded = true; setTimeout(showTips, 400); }
-  window.addEventListener("load", onLoaded);
-  setTimeout(onLoaded, 2500); /* pengaman bila event load tertunda */
-  $("tipsOk").addEventListener("click", function(){ tips.classList.add("hidden"); });
 
   /* ---------- buka undangan ---------- */
   var opened = false;
