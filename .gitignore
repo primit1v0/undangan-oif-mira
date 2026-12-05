@@ -1,0 +1,24 @@
+# Secrets & credentials — jangan pernah masuk repo
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+*credentials*
+*secret*
+
+# File kerja lokal (bukan bagian situs)
+verify-shots/
+*.opus
+music-dari-wedding-invitations.mp3
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+
+# Dependencies
+node_modules/
