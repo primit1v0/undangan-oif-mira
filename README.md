@@ -3,8 +3,7 @@
 Tulis ulang (mobile-only) undangan pernikahan digital "The Wedding Of Oif & Mira"
 dari https://indoinvite.com/s/1639971/undangan/ — sebagai situs statis tanpa backend.
 
-Repo ini **private** karena memuat data sensitif (alamat lengkap kedua keluarga
-dan nomor rekening).
+Repo ini **publik** — undangan ini memang dibagikan lewat tautan. (Sebelumnya private sesaat karena memuat data sensitif: alamat lengkap kedua keluarga dan nomor rekening. Jangan sebar tautan repo ke sembarang orang bila data itu tidak boleh tersebar.)
 
 ## Cara membuka
 
