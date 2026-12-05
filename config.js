@@ -101,7 +101,7 @@ window.INVITATION = {
   music: {
     file: "assets/music/music.mp3",
     volume: 0.5,
-    credit: "Musik: lagu dari undangan Wilis & Calsika"
+    credit: "Musik: Shane Filan — Beautiful in White"
   },
 
   site: {
