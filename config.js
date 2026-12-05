@@ -101,7 +101,7 @@ window.INVITATION = {
   music: {
     file: "assets/music/music.mp3",
     volume: 0.5,
-    credit: "Musik: Johann Pachelbel — Canon in D (P 37, 1694), CC BY 4.0"
+    credit: "Musik: lagu dari undangan Wilis & Calsika"
   },
 
   site: {
